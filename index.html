@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKD ANIMES | Premium Anime Streaming</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- Base Settings & Variables --- */
+        :root {
+            --bg-color: #0b0c10;
+            --card-bg: #1f2833;
+            --text-main: #ffffff;
+            --text-muted: #c5c6c7;
+            --neon-purple: #a855f7;
+            --neon-pink: #ec4899;
+            --gradient: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Top Navigation Bar --- */
+        header {
+            background: rgba(11, 12, 16, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-pink);
+        }
+
+        /* --- Main Layout --- */
+        main {
+            padding: 40px 5%;
+        }
+
+        /* --- Category Buttons --- */
+        .categories {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: transparent;
+            color: var(--text-main);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: var(--gradient);
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* --- Movie Grid & Cards --- */
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .movie-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .movie-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(168, 85, 247, 0.3);
+            border-color: rgba(236, 72, 153, 0.3);
+        }
+
+        /* Poster Image Container */
+        .poster-container {
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .poster-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .movie-card:hover .poster-container img {
+            transform: scale(1.08);
+        }
+
+        /* Quality Label Tags */
+        .quality-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #fff;
+            z-index: 10;
+            text-transform: uppercase;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .tag-webrip { background: var(--gradient); }
+        .tag-bluray { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
+        .tag-hdtc   { background: linear-gradient(135deg, #f59e0b, #e11d48); }
+
+        /* Movie Details Text */
+        .movie-info {
+            padding: 15px;
+            background: linear-gradient(to top, #0b0c10 0%, #1f2833 100%);
+        }
+
+        .movie-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .movie-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* --- View More Button --- */
+        .view-more-container {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .view-more-btn {
+            display: inline-block;
+            background: transparent;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 12px 35px;
+            border: 2px solid var(--neon-purple);
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.1);
+        }
+
+        .view-more-btn:hover {
+            background: var(--neon-purple);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+            transform: scale(1.05);
+        }
+
+        /* --- Floating Contact Button --- */
+        .floating-contact {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(236, 72, 153, 0.5);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .floating-contact:hover {
+            transform: scale(1.1) rotate(15deg);
+        }
+
+        .floating-contact svg {
+            width: 26px;
+            height: 26px;
+            fill: currentColor;
+        }
+
+        /* --- Responsive Styles (Mobile-Friendly) --- */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 5%;
+            }
+            .nav-links {
+                display: none; /* Mobile par links hide karke clean up kiya */
+            }
+            .logo {
+                font-size: 22px;
+            }
+            .categories {
+                overflow-x: auto; /* Mobile par sideways scroll ho sake */
+                padding-bottom: 8px;
+                flex-wrap: nowrap;
+                scrollbar-width: none; 
+            }
+            .categories::-webkit-scrollbar {
+                display: none;
+            }
+            .movie-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 15px;
+            }
+            .poster-container {
+                height: 240px;
+            }
+            .movie-desc {
+                display: none; /* Mobile screen par clean look ke liye text chota kiya */
+            }
+            .floating-contact {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">AKD ANIMES</div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Movies</a></li>
+            <li><a href="#">Series</a></li>
+            <li><a href="#">New Releases</a></li>
+        </ul>
+    </header>
+
+    <main>
+        
+        <div class="categories">
+            <button class="category-btn active">Featured</button>
+            <button class="category-btn">Most Favorite</button>
+            <button class="category-btn">Top IMDb</button>
+            <button class="category-btn">Action</button>
+            <button class="category-btn">Sci-Fi</button>
+            <button class="category-btn">Fantasy</button>
+        </div>
+
+        <div class="movie-grid">
+            
+            <div class="movie-card">
+                <div class="poster-container">
+                    <span class="quality-tag tag-webrip">WebRip</span>
+                    <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=400&auto=format&fit=crop" alt="Anime Poster">
+                </div>
+                <div class="movie-info">
+                    <h3 class="movie-title">Cyber Awakening</h3>
+                    <p class="movie-desc">In a dystopian neon city, a young hacker uncovers a data truth that could reshape reality.</p>
+                </div>
+            </div>
+
+            <div class="movie-card">
+                <div class="poster-container">
+                    <span class="quality-tag tag-bluray">BluRay</span>
+                    <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=400&auto=format&fit=crop" alt="Anime Poster">
+                </div>
+                <div class="movie-info">
+                    <h3 class="movie-title">Neon Tokyo Knights</h3>
+                    <p class="movie-desc">A group of street racers forms an unlikely alliance to protect their futuristic city.</p>
+                </div>
+            </div>
+
+            <div class="movie-card">
+                <div class="poster-container">
+                    <span class="quality-tag tag-hdtc">HDTC</span>
+                    <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=400&auto=format&fit=crop" alt="Anime Poster">
+                </div>
+                <div class="movie-info">
+                    <h3 class="movie-title">Spirit Weaver</h3>
+                    <p class="movie-desc">An ancient curse awakens, forcing a young sorcerer to master forbidden magic.</p>
+                </div>
+            </div>
+
+            <div class="movie-card">
+                <div class="poster-container">
+                    <span class="quality-tag tag-bluray">BluRay</span>
+                    <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=400&auto=format&fit=crop" alt="Anime Poster">
+                </div>
+                <div class="movie-info">
+                    <h3 class="movie-title">Starlight Echoes</h3>
+                    <p class="movie-desc">Two star-crossed cosmic travelers communicate across lightyears using cosmic arrays.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="view-more-container">
+            <a href="#" class="view-more-btn">View More Movies</a>
+        </div>
+        
+    </main>
+
+    <a href="mailto:contact@akdanimes.com" class="floating-contact" title="Contact Us">
+        <svg viewBox="0 0 24 24">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+    </a>
+
+</body>
+</html>
